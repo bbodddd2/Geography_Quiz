@@ -12,7 +12,6 @@ class CsrfHelper
 
         $token = bin2hex(random_bytes(32));
 
-        // Сохраняем в сессии
         Session::set('csrf_token', $token);
 
         return $token;
@@ -30,7 +29,7 @@ class CsrfHelper
 
     public static function validateToken(?string $token): bool
     {
-        // Если токен не передан или пустой
+
         if (empty($token)) {
             return false;
         }

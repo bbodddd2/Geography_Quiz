@@ -108,6 +108,7 @@ class AuthController
         $password = $_POST['password'] ?? '';
 
         if (empty($username) || empty($password)) {
+            $_SESSION['_old_login'] = ['username' => $username];
             Session::setFlash('error', 'Заполните все поля');
             header('Location: /login');
             exit;
@@ -116,12 +117,14 @@ class AuthController
         $user = User::findByUsername($this->pdo, $username);
 
         if (!$user || !password_verify($password, $user['password_hash'])) {
+            $_SESSION['_old_login'] = ['username' => $username];
             Session::setFlash('error', 'Неверное имя или пароль');
             header('Location: /login');
             exit;
         }
 
         if ($user['is_blocked']) {
+            $_SESSION['_old_login'] = ['username' => $username];
             Session::setFlash('error', 'Ваш аккаунт заблокирован');
             header('Location: /login');
             exit;

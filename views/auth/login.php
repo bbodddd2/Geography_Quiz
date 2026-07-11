@@ -4,6 +4,8 @@ Session::start();
 
 $error = Session::getFlash('error');
 $success = Session::getFlash('success');
+$old = $_SESSION['_old_login'] ?? ['username' => ''];
+unset($_SESSION['_old_login']);
 ?>
 <!DOCTYPE html>
 <html>
@@ -28,7 +30,7 @@ $success = Session::getFlash('success');
 
         <div class="form-group">
             <label>Имя пользователя</label>
-            <input type="text" name="username" required>
+            <input type="text" name="username" value="<?= htmlspecialchars($old['username']) ?>" required>
         </div>
 
         <div class="form-group">
